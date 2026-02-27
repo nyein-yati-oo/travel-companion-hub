@@ -858,6 +858,29 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      create_booking: {
+        Args: {
+          p_adults: number
+          p_booking_type: string
+          p_children: number
+          p_destination_city_id: string
+          p_discount_amount?: number
+          p_end_date: string
+          p_final_total?: number
+          p_offer_code?: string
+          p_offer_discount_amount?: number
+          p_offer_points_spent?: number
+          p_selected_bus_id?: string
+          p_selected_flight_id?: string
+          p_selected_hotel_id?: string
+          p_selected_package_id?: string
+          p_selected_transport: string
+          p_start_date: string
+          p_subtotal?: number
+          p_user_id: string
+        }
+        Returns: Json
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
