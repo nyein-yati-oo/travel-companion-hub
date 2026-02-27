@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { LogOut, User, Package, Wand2, Crown } from "lucide-react";
 import ProfileTab from "@/components/customer/ProfileTab";
 import PackagesTab from "@/components/customer/PackagesTab";
+import CustomizeTab from "@/components/customer/CustomizeTab";
 import VoyagerClubTab from "@/components/customer/VoyagerClubTab";
 
 const Home = () => {
@@ -22,7 +23,6 @@ const Home = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
       <header className="border-b bg-card shadow-sm">
         <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -38,7 +38,6 @@ const Home = () => {
         </div>
       </header>
 
-      {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 py-6">
         <Tabs defaultValue="profile" className="w-full">
           <TabsList className="mb-6">
@@ -50,9 +49,7 @@ const Home = () => {
 
           <TabsContent value="profile"><ProfileTab /></TabsContent>
           <TabsContent value="packages"><PackagesTab /></TabsContent>
-          <TabsContent value="customize">
-            <div className="text-center py-12 text-muted-foreground">Customize feature coming soon...</div>
-          </TabsContent>
+          <TabsContent value="customize"><CustomizeTab /></TabsContent>
           <TabsContent value="voyager"><VoyagerClubTab /></TabsContent>
         </Tabs>
       </main>
