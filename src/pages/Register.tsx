@@ -21,8 +21,7 @@ const registerSchema = z.object({
   full_name: z.string().min(1, "Full name is required"),
   email: z
     .string()
-    .email("Invalid email")
-    .refine((e) => e.endsWith("@gmail.com"), "Only @gmail.com emails are allowed"),
+    .email("Invalid email"),
   password: passwordSchema,
   confirm_password: z.string(),
 }).refine((d) => d.password === d.confirm_password, {
@@ -97,7 +96,7 @@ const Register = () => {
               {errors.full_name && <p className="text-sm text-destructive mt-1">{errors.full_name}</p>}
             </div>
             <div>
-              <Label htmlFor="email">Email (@gmail.com only) *</Label>
+              <Label htmlFor="email">Email *</Label>
               <Input id="email" name="email" type="email" value={form.email} onChange={handleChange} required />
               {errors.email && <p className="text-sm text-destructive mt-1">{errors.email}</p>}
             </div>
