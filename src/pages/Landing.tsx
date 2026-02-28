@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Logo from "@/components/Logo";
 import { Plane, UserPlus, LogIn, List, LogOut } from "lucide-react";
+import PublicPackages from "@/components/customer/PublicPackages";
 
 const Landing = () => {
   return (
@@ -44,8 +45,17 @@ const Landing = () => {
         </div>
       </div>
 
-      {/* Services Section */}
+      {/* Packages Browse Section */}
       <section id="services" className="bg-card py-16 px-4">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl font-bold text-primary mb-2 text-center">Browse Our Packages</h2>
+          <p className="text-muted-foreground text-center mb-8">Explore destinations — log in to book your trip!</p>
+          <PublicPackages />
+        </div>
+      </section>
+
+      {/* Services Section */}
+      <section className="bg-background py-16 px-4">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl font-bold text-primary mb-8">Our Services</h2>
           <div className="grid md:grid-cols-3 gap-6">
@@ -54,7 +64,7 @@ const Landing = () => {
               { icon: List, title: "Curated Packages", desc: "Group, individual, and family packages with hotels, meals, and transport." },
               { icon: UserPlus, title: "Voyager Club", desc: "Earn points, unlock tiers, and enjoy exclusive discounts on every trip." },
             ].map((s, i) => (
-              <div key={i} className="bg-background rounded-xl p-6 shadow-sm border">
+              <div key={i} className="bg-card rounded-xl p-6 shadow-sm border">
                 <s.icon className="h-10 w-10 text-accent mx-auto mb-4" />
                 <h3 className="text-lg font-semibold text-foreground mb-2">{s.title}</h3>
                 <p className="text-muted-foreground text-sm">{s.desc}</p>
